@@ -311,10 +311,12 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, rect.width, rect.height);
     const size = Math.max(16, Math.min(29, Math.floor(Math.min(rect.width / 13, rect.height / 9))));
-    const viewCols = Math.ceil(rect.width / size) + 1, viewRows = Math.ceil(rect.height / size) + 1;
+    // Only count complete cells so that edge tiles and the player remain visible.
+    const viewCols = Math.max(1, Math.floor(rect.width / size));
+    const viewRows = Math.max(1, Math.floor(rect.height / size));
     const world = game.world, p = game.player;
-    const left = Math.max(0, Math.min(world.cols - viewCols, Math.floor(p.x - viewCols / 2)));
-    const top = Math.max(0, Math.min(world.rows - viewRows, Math.floor(p.y - viewRows / 2)));
+    const left = Math.max(0, Math.min(world.cols - viewCols, p.x - Math.floor(viewCols / 2)));
+    const top = Math.max(0, Math.min(world.rows - viewRows, p.y - Math.floor(viewRows / 2)));
     const offsetX = Math.floor((rect.width - Math.min(world.cols, viewCols) * size) / 2);
     const offsetY = Math.floor((rect.height - Math.min(world.rows, viewRows) * size) / 2);
     const palette = palettes[world.biome] || palettes.grove;
@@ -389,6 +391,6 @@
   });
   if ('ResizeObserver' in window) {
     resizeObserver = new ResizeObserver(resizeCanvas);
-    resizeObserver.observe($('#gameStage'));
+    resizeObserver.observe(canvas);
   } else window.addEventListener('resize', resizeCanvas, { passive: true });
 })();

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
   color-scheme: dark;
   --ink: #eff1ec;
@@ -41,12 +39,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .health-track, .boss-track { display: flex; gap: 3px; min-width: 60px; }
 .health-track i { height: 7px; flex: 1; background: #41494a; }
 .health-track i.is-full { background: var(--acid); box-shadow: 0 0 8px #d6f36a4a; }
-.play-stage { position: relative; height: clamp(300px, 52vh, 520px); min-height: 280px; overflow: hidden; border: 1px solid #485650; background: #101719; }
-.play-stage canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-.boss-readout { position: absolute; top: 12px; left: 50%; width: min(330px, calc(100% - 24px)); transform: translateX(-50%); padding: 8px 11px; border: 1px solid #5e4944; background: #17191cdd; backdrop-filter: blur(5px); }
+.play-stage { position: relative; display: flex; flex-direction: column; height: clamp(300px, 52vh, 520px); min-height: 280px; overflow: hidden; border: 1px solid #485650; background: #101719; }
+.play-stage canvas { display: block; width: 100%; flex: 1 1 0; min-height: 0; image-rendering: pixelated; }
+.boss-readout { order: -1; flex: none; display: flex; align-items: center; gap: 16px; padding: 10px 12px; background: #211e20; border-bottom: 1px solid #493733; }
 .boss-readout[hidden] { display: none; }
 .boss-line { display: flex; justify-content: space-between; gap: 12px; color: #f0ded5; font: 9px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.boss-track { height: 5px; margin-top: 7px; background: #443532; }
+.boss-track { flex: 1; height: 5px; background: #443532; }
 .boss-track i { width: 100%; background: #e87959; transition: width .2s; }
 .play-overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 22px; text-align: center; background: #101719d9; backdrop-filter: blur(5px); }
 .play-overlay[hidden] { display: none; }
@@ -80,6 +78,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .play-stage { height: clamp(255px, 36svh, 340px); min-height: 255px; }
   .play-footer { align-items: stretch; flex-direction: column; gap: 8px; }
   .game-message { min-height: 20px; font-size: 11px; }
+  .play-pad { grid-template-columns: repeat(3, 43px); grid-template-rows: repeat(2, 40px); }
   .play-controls { justify-content: space-between; gap: 10px; }
   .play-controls-hint { display: none; }
 }
@@ -88,7 +87,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .play-head h2 { font-size: 20px; }
   .play-stat strong { font-size: 10px; }
   .play-stage { height: 250px; min-height: 250px; }
-  .play-pad { grid-template-columns: repeat(3,34px); grid-template-rows: repeat(2,32px); }
+  .play-pad { grid-template-columns: repeat(3,40px); grid-template-rows: repeat(2,38px); }
   .game-attack { min-width: 70px; min-height: 67px; }
 }
 @media(prefers-reduced-motion:reduce) { .play-room { animation: none; } }
